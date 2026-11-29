@@ -17,4 +17,7 @@ public class PerfilRequest {
 	@Size(max = 20, message = "El teléfono no puede superar 20 caracteres")
 	private String telefono;
 
+	@Size(max = 12, message = "El RUT no puede superar 12 caracteres")
+	private String rut;
+
 }

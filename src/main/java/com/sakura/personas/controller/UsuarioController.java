@@ -35,6 +35,14 @@ public class UsuarioController {
 		return ResponseEntity.ok(usuarioService.buscarPorToken(token));
 	}
 
+	@PostMapping("/profesional")
+	public ResponseEntity<Usuario> crearProfesional(
+			@RequestHeader(value = "Authorization", required = false) String authorization,
+			@Valid @RequestBody Usuario usuario) {
+		Usuario creado = usuarioService.crearProfesional(TokenSoporte.extraer(authorization), usuario);
+		return new ResponseEntity<>(creado, HttpStatus.CREATED);
+	}
+
 	@PostMapping
 	public ResponseEntity<Usuario> crearAdmin(
 			@RequestHeader(value = "Authorization", required = false) String authorization,

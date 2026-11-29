@@ -42,6 +42,10 @@ public class Usuario {
 	@Column(length = 20)
 	private String telefono;
 
+	@Size(max = 12, message = "El RUT no puede superar 12 caracteres")
+	@Column(length = 12)
+	private String rut;
+
 	@NotBlank(message = "El correo es obligatorio")
 	@Email(message = "El correo no es válido")
 	@Column(nullable = false, unique = true, length = 250)

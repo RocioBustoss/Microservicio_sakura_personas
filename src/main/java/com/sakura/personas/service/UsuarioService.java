@@ -33,6 +33,7 @@ public class UsuarioService {
 			throw new ReglaNegocioException("El correo ya está registrado");
 		}
 		datos.setId(null);
+		datos.setRut(normalizarRut(datos.getRut()));
 		datos.setRol("CLIENTE");
 		datos.setActivo(true);
 		datos.setIntentosFallidos(0);
@@ -101,6 +102,21 @@ public class UsuarioService {
 		usuarioRepository.save(usuario);
 	}
 
+	public Usuario crearProfesional(String tokenAdmin, Usuario datos) {
+		exigirAdmin(tokenAdmin);
+		if (usuarioRepository.existsByCorreo(datos.getCorreo())) {
+			throw new ReglaNegocioException("El correo ya está registrado");
+		}
+		datos.setId(null);
+		datos.setRol("PROFESIONAL");
+		datos.setActivo(true);
+		datos.setIntentosFallidos(0);
+		datos.setUltimoIntento(null);
+		datos.setToken(null);
+		datos.setTokenRecuperacion(null);
+		return usuarioRepository.save(datos);
+	}
+
 	public Usuario crearAdmin(String tokenAdmin, Usuario datos) {
 		exigirAdmin(tokenAdmin);
 		if (usuarioRepository.existsByCorreo(datos.getCorreo())) {
@@ -132,6 +148,9 @@ public class UsuarioService {
 		usuario.setNombre(datos.getNombre());
 		usuario.setApellido(datos.getApellido());
 		usuario.setTelefono(datos.getTelefono());
+		if (datos.getRut() != null) {
+			usuario.setRut(normalizarRut(datos.getRut()));
+		}
 		return usuarioRepository.save(usuario);
 	}
 
@@ -160,6 +179,14 @@ public class UsuarioService {
 		if (!usuario.isActivo() || !"ADMIN".equals(usuario.getRol())) {
 			throw new AccesoDenegadoException("No tiene permiso para esta acción");
 		}
+	}
+
+	private String normalizarRut(String rut) {
+		if (rut == null) {
+			return null;
+		}
+		String limpio = rut.trim();
+		return limpio.isEmpty() ? null : limpio;
 	}
 
 	private boolean estaBloqueado(Usuario usuario) {

@@ -499,12 +499,14 @@ class UsuarioServiceTest {
 			request.setNombre("Tomoyo");
 			request.setApellido("Daidouji");
 			request.setTelefono("987654321");
+			request.setRut("12345678-5");
 
 			Usuario resultado = usuarioService.actualizarPerfil("token-usuario", request);
 
 			assertThat(resultado.getNombre()).isEqualTo("Tomoyo");
 			assertThat(resultado.getApellido()).isEqualTo("Daidouji");
 			assertThat(resultado.getTelefono()).isEqualTo("987654321");
+			assertThat(resultado.getRut()).isEqualTo("12345678-5");
 		}
 
 		@Test
